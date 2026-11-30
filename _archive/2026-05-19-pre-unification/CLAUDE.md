@@ -12,7 +12,7 @@ A browser-based morpheme reader for the Greek New Testament. Each Greek word is 
 
 - **Repo:** github.com/bibleman-stan/readers-gnt-morph (public)
 - **Deploy:** live at `morph.gnt-reader.com` (GitHub Pages, `docs/` folder).
-- **User:** Stan (thebibleman77@gmail.com)
+- **User:** Stan
 
 ---
 
