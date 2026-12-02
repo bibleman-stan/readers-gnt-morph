@@ -31,8 +31,10 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 from books import BOOKS
 import generate_chapter as gc
+import build_gate
 
 _REPO_ROOT = os.path.dirname(_HERE)
+_WAIVERS = build_gate.load_waivers()
 
 
 def generate_one(book_code, chapter, stems_db, lexicon, freq, *, build_html=True):
@@ -40,6 +42,8 @@ def generate_one(book_code, chapter, stems_db, lexicon, freq, *, build_html=True
     out_json = os.path.join(_REPO_ROOT, 'build', book_code, f'{chapter}.json')
     os.makedirs(os.path.dirname(out_json), exist_ok=True)
     output = gc.build_chapter(book_code, chapter, stems_db, lexicon, freq)
+    # m73: a chapter whose validator findings exceed its dated waiver is not written.
+    build_gate.check(book_code, chapter, output, _WAIVERS)
     with open(out_json, 'w', encoding='utf-8') as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
@@ -82,6 +86,7 @@ def main():
     tg = time.time()
 
     done = 0
+    blocked = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = {ex.submit(generate_one, c, ch, stems_db, lexicon, freq,
                           build_html=not args.no_build): (c, ch)
@@ -92,12 +97,19 @@ def main():
                 done += 1
                 if done % 40 == 0:
                     print(f'  {done}/{len(jobs)} ({time.time()-tg:.0f}s)', file=sys.stderr)
+            except build_gate.GateFailure as e:
+                blocked.append(futs[f])
+                print(f'BLOCKED {e}', file=sys.stderr)
             except Exception as e:
                 book, ch = futs[f]
                 print(f'FAILED {book}/{ch}: {e}', file=sys.stderr)
 
     print(f'Done: {done}/{len(jobs)} chapters in {time.time()-tg:.1f}s '
           f'(total incl. load: {time.time()-t0:.1f}s)', file=sys.stderr)
+    if blocked:
+        print(f'{len(blocked)} chapter(s) BLOCKED by the validator gate and left at their previous version: '
+              f'{sorted(f"{b}/{c}" for b, c in blocked)}', file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == '__main__':

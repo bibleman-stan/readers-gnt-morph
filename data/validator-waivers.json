@@ -1,0 +1,596 @@
+{
+  "_dated": "2026-12-02",
+  "_why": "m73 build gate baseline: findings on this date are waived; new or extra findings block. Lower a count when a finding is fixed; never raise one without a date and reason.",
+  "chapters": {
+    "1corinthians/1": {
+      "AUGMENT_MISSING": 1
+    },
+    "1corinthians/10": {
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "1corinthians/15": {
+      "AUGMENT_MISSING": 1
+    },
+    "1corinthians/2": {
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "1corinthians/3": {
+      "AUGMENT_MISSING": 1,
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "1corinthians/5": {
+      "AUGMENT_MISSING": 1
+    },
+    "1corinthians/7": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "1corinthians/8": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "1corinthians/9": {
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "1john/2": {
+      "PERF_ACT_NO_FORMATIVE": 5,
+      "AUGMENT_MISSING": 1
+    },
+    "1john/3": {
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "1john/4": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "1peter/2": {
+      "AUGMENT_MISSING": 1
+    },
+    "1thessalonians/2": {
+      "AUGMENT_MISSING": 1
+    },
+    "1thessalonians/3": {
+      "AUGMENT_MISSING": 1,
+      "AOR_ACT_NO_FORMATIVE": 2
+    },
+    "1timothy/1": {
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "1timothy/4": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "1timothy/5": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "2corinthians/10": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "2corinthians/11": {
+      "AOR_PASS_NO_FORMATIVE": 1
+    },
+    "2corinthians/12": {
+      "AUGMENT_MISSING": 2
+    },
+    "2corinthians/3": {
+      "AUGMENT_MISSING": 1
+    },
+    "2corinthians/5": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "2corinthians/7": {
+      "AUGMENT_MISSING": 1
+    },
+    "2corinthians/9": {
+      "AUGMENT_MISSING": 1
+    },
+    "2john/1": {
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "2peter/1": {
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "PERF_ACT_NO_FORMATIVE": 2,
+      "AUGMENT_MISSING": 1
+    },
+    "2peter/2": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "2peter/3": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "2thessalonians/2": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "2timothy/1": {
+      "AUGMENT_MISSING": 2
+    },
+    "2timothy/2": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "2timothy/3": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/11": {
+      "AUGMENT_MISSING": 2
+    },
+    "acts/12": {
+      "AUGMENT_MISSING": 3,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/14": {
+      "AUGMENT_MISSING": 1
+    },
+    "acts/15": {
+      "AUGMENT_MISSING": 2
+    },
+    "acts/16": {
+      "AUGMENT_MISSING": 4,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/18": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "acts/19": {
+      "AUGMENT_MISSING": 4
+    },
+    "acts/2": {
+      "AUGMENT_MISSING": 2,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/20": {
+      "AUGMENT_MISSING": 2,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/21": {
+      "AUGMENT_MISSING": 6,
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "AOR_PASS_NO_FORMATIVE": 2,
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/22": {
+      "AUGMENT_MISSING": 1,
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/23": {
+      "PARTICIPLE_NO_MARKER": 3,
+      "PERF_ACT_NO_FORMATIVE": 2,
+      "AUGMENT_MISSING": 1
+    },
+    "acts/24": {
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "acts/25": {
+      "AUGMENT_MISSING": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "acts/27": {
+      "AUGMENT_MISSING": 5,
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "acts/28": {
+      "PARTICIPLE_NO_MARKER": 2,
+      "AUGMENT_MISSING": 3
+    },
+    "acts/3": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "acts/4": {
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "acts/5": {
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 2,
+      "AUGMENT_MISSING": 1
+    },
+    "acts/6": {
+      "AUGMENT_MISSING": 1
+    },
+    "acts/7": {
+      "AUGMENT_MISSING": 8,
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "colossians/1": {
+      "AUGMENT_MISSING": 1
+    },
+    "colossians/2": {
+      "PERF_ACT_NO_FORMATIVE": 2,
+      "AUGMENT_MISSING": 1
+    },
+    "colossians/3": {
+      "AUGMENT_MISSING": 1
+    },
+    "ephesians/2": {
+      "AUGMENT_MISSING": 1
+    },
+    "ephesians/4": {
+      "AUGMENT_MISSING": 1
+    },
+    "ephesians/5": {
+      "AUGMENT_MISSING": 1
+    },
+    "ephesians/6": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "galatians/1": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AUGMENT_MISSING": 3
+    },
+    "galatians/2": {
+      "AUGMENT_MISSING": 3
+    },
+    "galatians/3": {
+      "AOR_PASS_NO_FORMATIVE": 1
+    },
+    "galatians/4": {
+      "AUGMENT_MISSING": 1
+    },
+    "hebrews/10": {
+      "AUGMENT_MISSING": 2
+    },
+    "hebrews/11": {
+      "AUGMENT_MISSING": 6
+    },
+    "hebrews/12": {
+      "AUGMENT_MISSING": 1
+    },
+    "hebrews/13": {
+      "AUGMENT_MISSING": 1
+    },
+    "hebrews/3": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "hebrews/4": {
+      "AUGMENT_MISSING": 1
+    },
+    "hebrews/7": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "james/4": {
+      "AUGMENT_MISSING": 1
+    },
+    "james/5": {
+      "AUGMENT_MISSING": 1,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "john/1": {
+      "AUGMENT_MISSING": 3,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "john/11": {
+      "AUGMENT_MISSING": 2,
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "john/12": {
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "john/13": {
+      "PERF_ACT_NO_FORMATIVE": 2,
+      "AUGMENT_MISSING": 1
+    },
+    "john/14": {
+      "AUGMENT_MISSING": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "john/17": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "john/18": {
+      "AUGMENT_MISSING": 3,
+      "PERF_ACT_NO_FORMATIVE": 3
+    },
+    "john/19": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "john/2": {
+      "AUGMENT_MISSING": 3
+    },
+    "john/20": {
+      "AUGMENT_MISSING": 2,
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "john/21": {
+      "AUGMENT_MISSING": 2
+    },
+    "john/4": {
+      "AUGMENT_MISSING": 2
+    },
+    "john/5": {
+      "AUGMENT_MISSING": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "john/6": {
+      "AUGMENT_MISSING": 4,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "john/8": {
+      "AUGMENT_MISSING": 2,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "john/9": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AOR_ACT_NO_FORMATIVE": 3
+    },
+    "jude/1": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "luke/1": {
+      "AUGMENT_MISSING": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "luke/10": {
+      "AUGMENT_MISSING": 3
+    },
+    "luke/11": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "luke/12": {
+      "AUGMENT_MISSING": 4
+    },
+    "luke/13": {
+      "AUGMENT_MISSING": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "luke/14": {
+      "AUGMENT_MISSING": 4,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "luke/16": {
+      "AUGMENT_MISSING": 1
+    },
+    "luke/17": {
+      "AUGMENT_MISSING": 1
+    },
+    "luke/18": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "luke/19": {
+      "AUGMENT_MISSING": 3,
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "luke/2": {
+      "AUGMENT_MISSING": 4
+    },
+    "luke/20": {
+      "AUGMENT_MISSING": 1
+    },
+    "luke/22": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AUGMENT_MISSING": 4
+    },
+    "luke/23": {
+      "AUGMENT_MISSING": 4,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "luke/24": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AUGMENT_MISSING": 3,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "luke/3": {
+      "AUGMENT_MISSING": 1
+    },
+    "luke/4": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "luke/5": {
+      "PERF_ACT_NO_FORMATIVE": 2,
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "luke/6": {
+      "AUGMENT_MISSING": 3
+    },
+    "luke/7": {
+      "AUGMENT_MISSING": 1
+    },
+    "luke/8": {
+      "AUGMENT_MISSING": 3
+    },
+    "luke/9": {
+      "AUGMENT_MISSING": 5,
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "mark/1": {
+      "AUGMENT_MISSING": 2
+    },
+    "mark/10": {
+      "AUGMENT_MISSING": 2,
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "mark/12": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "mark/14": {
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 3,
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "mark/15": {
+      "AUGMENT_MISSING": 5,
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "mark/16": {
+      "COMPOUND_PREFIX_MISSING": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "mark/5": {
+      "AUGMENT_MISSING": 1
+    },
+    "mark/6": {
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "COMPOUND_PREFIX_MISSING": 1,
+      "AUGMENT_MISSING": 2
+    },
+    "mark/8": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "mark/9": {
+      "AUGMENT_MISSING": 2
+    },
+    "matthew/10": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "matthew/12": {
+      "AUGMENT_MISSING": 2,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "matthew/13": {
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/14": {
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/15": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/16": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "matthew/17": {
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/19": {
+      "AUGMENT_MISSING": 4
+    },
+    "matthew/20": {
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "matthew/22": {
+      "AUGMENT_MISSING": 1,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "matthew/24": {
+      "PERF_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/25": {
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 2
+    },
+    "matthew/26": {
+      "AOR_ACT_NO_FORMATIVE": 1,
+      "AUGMENT_MISSING": 1,
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "matthew/27": {
+      "AUGMENT_MISSING": 3
+    },
+    "matthew/3": {
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/6": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "matthew/7": {
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/8": {
+      "AUGMENT_MISSING": 1
+    },
+    "matthew/9": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "philemon/1": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "philippians/2": {
+      "AUGMENT_MISSING": 3
+    },
+    "revelation/10": {
+      "AUGMENT_MISSING": 1,
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "revelation/11": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "revelation/12": {
+      "AUGMENT_MISSING": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "revelation/14": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "revelation/15": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "revelation/19": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "revelation/20": {
+      "PARTICIPLE_NO_MARKER": 1,
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "revelation/21": {
+      "COMPOUND_PREFIX_MISSING": 2
+    },
+    "revelation/3": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "revelation/7": {
+      "PARTICIPLE_NO_MARKER": 2,
+      "PERF_ACT_NO_FORMATIVE": 2
+    },
+    "revelation/8": {
+      "AOR_PASS_NO_FORMATIVE": 1
+    },
+    "romans/1": {
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "romans/11": {
+      "AUGMENT_MISSING": 2,
+      "AOR_ACT_NO_FORMATIVE": 1
+    },
+    "romans/15": {
+      "AUGMENT_MISSING": 2
+    },
+    "romans/16": {
+      "AUGMENT_MISSING": 1
+    },
+    "romans/3": {
+      "AUGMENT_MISSING": 1,
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "romans/4": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    },
+    "romans/5": {
+      "AUGMENT_MISSING": 1
+    },
+    "romans/7": {
+      "AUGMENT_MISSING": 1
+    },
+    "romans/8": {
+      "PARTICIPLE_NO_MARKER": 1
+    },
+    "titus/3": {
+      "PERF_ACT_NO_FORMATIVE": 1
+    }
+  }
+}

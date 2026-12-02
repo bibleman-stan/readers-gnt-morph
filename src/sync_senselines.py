@@ -38,6 +38,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 from books import BOOKS
 import generate_chapter as gc
+import build_gate
 
 _REPO_ROOT = os.path.dirname(_HERE)
 _SENSE_DIR = os.environ.get(
@@ -129,6 +130,8 @@ def regenerate(stale, manifest):
         out_json = os.path.join(_REPO_ROOT, 'build', code, f'{chapter}.json')
         os.makedirs(os.path.dirname(out_json), exist_ok=True)
         output = gc.build_chapter(code, chapter, stems, lex, freq)
+        # m73: a chapter whose validator findings exceed its dated waiver is not written.
+        build_gate.check(code, chapter, output, waivers)
         with open(out_json, 'w', encoding='utf-8') as f:
             json.dump(output, f, ensure_ascii=False, indent=2)
 
@@ -138,17 +141,27 @@ def regenerate(stale, manifest):
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return (code, chapter, new_sha)
 
+    waivers = build_gate.load_waivers()
     done = 0
+    blocked = []
     tg = time.time()
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         futs = [ex.submit(one, c, ch, sha) for c, ch, sha in stale]
         for f in concurrent.futures.as_completed(futs):
-            c, ch, sha = f.result()
+            try:
+                c, ch, sha = f.result()
+            except build_gate.GateFailure as e:
+                blocked.append(str(e).split(' ', 1)[0])
+                print(f'BLOCKED {e}', file=sys.stderr)
+                continue
             manifest[f'{c}/{ch}'] = sha
             done += 1
 
     print(f'Regenerated {done} chapter(s) in {time.time()-tg:.1f}s', file=sys.stderr)
-    save_manifest(manifest)
+    save_manifest(manifest)  # a blocked chapter keeps its old sha, so it stays stale and is retried
+    if blocked:
+        print(f'{len(blocked)} chapter(s) BLOCKED by the validator gate (m73): {sorted(blocked)}', file=sys.stderr)
+        sys.exit(1)
     return done
 
 
