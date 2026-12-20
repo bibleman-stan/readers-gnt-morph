@@ -30,7 +30,6 @@ import concurrent.futures
 import hashlib
 import json
 import os
-import subprocess
 import sys
 import time
 
@@ -38,30 +37,10 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 from books import BOOKS
 import generate_chapter as gc
-import build_gate
+from bulk_generate import generate_one
 
 _REPO_ROOT = os.path.dirname(_HERE)
-_SENSE_DIR = os.environ.get(
-    'SENSE_LINES_DIR',
-    'C:/Users/bibleman/repos/readers-gnt/data/text-files/v1.5/grk',
-)
 _MANIFEST = os.path.join(_REPO_ROOT, 'build', 'sense_hashes.json')
-
-
-def sense_line_path(book_code, chapter):
-    """Path to the sense-line file for one chapter, or None if not found."""
-    entry = BOOKS.get(book_code)
-    if not entry:
-        return None
-    sc = entry['sense_code']
-
-    # Sense-line dirs are NN-<sense_code>; find whichever NN pairs with sc
-    for d in os.listdir(_SENSE_DIR):
-        parts = d.split('-', 1)
-        if len(parts) == 2 and parts[1] == sc:
-            ch_str = f'{chapter:02d}'
-            return os.path.join(_SENSE_DIR, d, f'{sc}-{ch_str}.txt')
-    return None
 
 
 def file_sha(path):
@@ -101,7 +80,7 @@ def check_staleness(target_books=None):
             continue
         for ch in range(1, BOOKS[code]['chapters'] + 1):
             key = f'{code}/{ch}'
-            src = sense_line_path(code, ch)
+            src = gc.sense_line_path(code, ch)
             current = file_sha(src)
             if current is None:
                 missing_source.append((code, ch, src))
@@ -123,44 +102,24 @@ def regenerate(stale, manifest):
     freq = gc.load_nt_frequencies()
     print(f'  loaded in {time.time()-t0:.1f}s', file=sys.stderr)
 
-    template = os.path.join(_REPO_ROOT, 'templates', 'reader.html')
-    build_html_py = os.path.join(_HERE, 'build_html.py')
-
-    def one(code, chapter, new_sha):
-        out_json = os.path.join(_REPO_ROOT, 'build', code, f'{chapter}.json')
-        os.makedirs(os.path.dirname(out_json), exist_ok=True)
-        output = gc.build_chapter(code, chapter, stems, lex, freq)
-        # m73: a chapter whose validator findings exceed its dated waiver is not written.
-        build_gate.check(code, chapter, output, waivers)
-        with open(out_json, 'w', encoding='utf-8') as f:
-            json.dump(output, f, ensure_ascii=False, indent=2)
-
-        out_html = os.path.join(_REPO_ROOT, 'docs', code, f'{chapter}.html')
-        os.makedirs(os.path.dirname(out_html), exist_ok=True)
-        subprocess.run([sys.executable, build_html_py, out_json, template, out_html],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return (code, chapter, new_sha)
-
-    waivers = build_gate.load_waivers()
     done = 0
-    blocked = []
-    tg = time.time()
+    failed = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        futs = [ex.submit(one, c, ch, sha) for c, ch, sha in stale]
-        for f in concurrent.futures.as_completed(futs):
+        jobs = {ex.submit(generate_one, c, ch, stems, lex, freq): (c, ch, sha)
+                for c, ch, sha in stale}
+        for future in concurrent.futures.as_completed(jobs):
+            code, chapter, sha = jobs[future]
             try:
-                c, ch, sha = f.result()
-            except build_gate.GateFailure as e:
-                blocked.append(str(e).split(' ', 1)[0])
-                print(f'BLOCKED {e}', file=sys.stderr)
+                future.result()
+            except Exception as exc:
+                print(f'FAILED {code}/{chapter}: {exc}', file=sys.stderr)
+                failed += 1
                 continue
-            manifest[f'{c}/{ch}'] = sha
+            manifest[f'{code}/{chapter}'] = sha
             done += 1
-
-    print(f'Regenerated {done} chapter(s) in {time.time()-tg:.1f}s', file=sys.stderr)
-    save_manifest(manifest)  # a blocked chapter keeps its old sha, so it stays stale and is retried
-    if blocked:
-        print(f'{len(blocked)} chapter(s) BLOCKED by the validator gate (m73): {sorted(blocked)}', file=sys.stderr)
+    if done:
+        save_manifest(manifest)
+    if failed:
         sys.exit(1)
     return done
 
@@ -169,7 +128,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     ap.add_argument('--regen', action='store_true',
                     help='Regenerate + rebuild stale chapters (default: report only)')
-    ap.add_argument('--book', action='append', dest='books',
+    ap.add_argument('--book', action='append', dest='books', choices=BOOKS,
                     help='Restrict to one book code; repeatable')
     args = ap.parse_args()
 
@@ -183,9 +142,11 @@ def main():
         print(f'\nSense-line source not found for {len(missing)} chapter(s):',
               file=sys.stderr)
         for code, ch, path in missing[:10]:
-            print(f'  {code}/{ch}  (expected at: {path})', file=sys.stderr)
+            print(f'  {code}/{ch}  (looked in: {path or gc.SENSE_LINES_DIR})', file=sys.stderr)
         if len(missing) > 10:
             print(f'  … and {len(missing)-10} more', file=sys.stderr)
+
+        return 1
 
     if stale:
         print(f'\n{len(stale)} chapter(s) stale (sense-line hash mismatch):')
@@ -196,7 +157,7 @@ def main():
 
         if args.regen:
             regenerate(stale, manifest)
-            print('\nManifest updated. Run `git add -A && git commit` to land changes.')
+            print('\nManifest updated. Review the changed files before staging.')
         else:
             print('\nRun with --regen to rebuild these.')
 

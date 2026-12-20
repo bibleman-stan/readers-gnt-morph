@@ -226,6 +226,16 @@ def format_parsing(parsing, pos):
     return ' '.join(parts)
 
 
+def sense_line_path(book_code, chapter):
+    """Resolve the same source for both hashing and generation."""
+    sc = BOOKS[book_code]['sense_code']
+    if os.path.isdir(SENSE_LINES_DIR):
+        for directory in os.listdir(SENSE_LINES_DIR):
+            if directory.partition('-')[2] == sc:
+                return os.path.join(SENSE_LINES_DIR, directory, f'{sc}-{chapter:02d}.txt')
+    return None
+
+
 def load_sense_lines(book_code, chapter):
     """Load sense-line file and return structured layout.
     Returns a list of: {'verse': N} for verse markers,
@@ -236,26 +246,9 @@ def load_sense_lines(book_code, chapter):
     and file prefixes. Translate from our canonical code via
     books.py's sense_code field.
     """
-    sense_code = BOOKS.get(book_code, {}).get('sense_code', book_code)
-
-    # Map short sense-codes to their NN-<code> directories
-    book_dirs = {}
-    if os.path.isdir(SENSE_LINES_DIR):
-        for d in os.listdir(SENSE_LINES_DIR):
-            parts = d.split('-', 1)
-            if len(parts) == 2:
-                book_dirs[parts[1]] = d
-
-    dir_name = book_dirs.get(sense_code)
-    if not dir_name:
-        return None
-
-    ch_str = f'{chapter:02d}'
-    # Files are named e.g. rom-03.txt, acts-09.txt (short code)
-    ch_file = os.path.join(SENSE_LINES_DIR, dir_name, f'{sense_code}-{ch_str}.txt')
-    if not os.path.exists(ch_file):
-        return None
-
+    ch_file = sense_line_path(book_code, chapter)
+    if ch_file is None:
+        raise FileNotFoundError(f'{book_code}/{chapter}: missing sense-line source')
     layout = []
     with open(ch_file, 'r', encoding='utf-8') as f:
         for line in f:
@@ -299,19 +292,8 @@ def generate_chapter_json(book_file, chapter, stems_db, lexicon, freq,
     words = load_morphgnt_chapter(book_file, chapter)
     sense = load_sense_lines(book_code, chapter)
 
-    if not sense:
-        # Fallback: no sense-lines, use simple verse markers
-        print("  WARNING: no sense-lines file found, using flat layout",
-              file=sys.stderr)
-        data = []
-        last_verse = 0
-        for wd in words:
-            v = wd['verse']
-            if v != last_verse:
-                data.append({'v': v})
-                last_verse = v
-            data.append(decompose_word(wd, stems_db, lexicon))
-        return data
+    if not any('word' in item for item in sense):
+        raise ValueError(f'{book_code}/{chapter}: empty sense-line source')
 
     # Match sense-line words to MorphGNT words
     data = []

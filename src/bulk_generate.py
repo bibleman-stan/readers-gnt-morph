@@ -24,6 +24,7 @@ import concurrent.futures
 import json
 import os
 import subprocess
+import tempfile
 import sys
 import time
 
@@ -44,18 +45,27 @@ def generate_one(book_code, chapter, stems_db, lexicon, freq, *, build_html=True
     output = gc.build_chapter(book_code, chapter, stems_db, lexicon, freq)
     # m73: a chapter whose validator findings exceed its dated waiver is not written.
     build_gate.check(book_code, chapter, output, _WAIVERS)
-    with open(out_json, 'w', encoding='utf-8') as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-    if build_html:
-        out_html = os.path.join(_REPO_ROOT, 'docs', book_code, f'{chapter}.html')
-        os.makedirs(os.path.dirname(out_html), exist_ok=True)
-        template = os.path.join(_REPO_ROOT, 'templates', 'reader.html')
-        # build_html is small; spawning it is fine. Could also inline later.
-        subprocess.run([sys.executable,
-                        os.path.join(_HERE, 'build_html.py'),
-                        out_json, template, out_html],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # Render to fresh files so a failed renderer cannot leave a partial
+    # page or pass by leaving a previous page in place.
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(out_json)) as stage:
+        pending = os.path.join(stage, 'chapter.json')
+        with open(pending, 'w', encoding='utf-8') as f:
+            json.dump(output, f, ensure_ascii=False, indent=2)
+        if build_html:
+            page = os.path.join(stage, 'chapter.html')
+            template = os.path.join(_REPO_ROOT, 'templates', 'reader.html')
+            subprocess.run([sys.executable, os.path.join(_HERE, 'build_html.py'),
+                            pending, template, page], check=True, stdout=subprocess.DEVNULL)
+            if not os.path.isfile(page) or not os.path.getsize(page):
+                raise RuntimeError('renderer produced no page')
+            with open(page, encoding='utf-8') as f:
+                rendered = f.read()
+            if json.dumps(output['data'], ensure_ascii=False) not in rendered:
+                raise RuntimeError('rendered page is missing the new chapter data')
+            dest = os.path.join(_REPO_ROOT, 'docs', book_code)
+            os.makedirs(dest, exist_ok=True)
+            os.replace(page, os.path.join(dest, f'{chapter}.html'))
+        os.replace(pending, out_json)
     return (book_code, chapter)
 
 
@@ -109,6 +119,7 @@ def main():
     if blocked:
         print(f'{len(blocked)} chapter(s) BLOCKED by the validator gate and left at their previous version: '
               f'{sorted(f"{b}/{c}" for b, c in blocked)}', file=sys.stderr)
+    if done != len(jobs):
         sys.exit(1)
 
 

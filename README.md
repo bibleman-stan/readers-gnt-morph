@@ -4,7 +4,7 @@ A browser-based reading tool that renders the Greek New Testament with layered, 
 
 The goal: let students **see** morphological structure rather than decode abbreviations.
 
-**Status:** Full Greek New Testament published — all 27 books, 260 chapters. Morphological decomposition validated at 99.5%+ across the corpus by the automated `validate_chapter.py` quality gate; English glosses validated by a ground-truth test set + anti-pattern scan.
+**Status:** Full Greek New Testament published — all 27 books, 260 chapters. Every chapter has been through automated checks of its word analysis against MorphGNT. These checks catch many errors, but they do not prove that every analysis is right. English glosses validated by a ground-truth test set + anti-pattern scan.
 
 ## Live at [morph.gnt-reader.com](https://morph.gnt-reader.com)
 
@@ -22,11 +22,11 @@ This is an analytical layer built on top of a separate colometric reading editio
 MorphGNT (morphologically-tagged GNT)
       ↓
 src/bulk_generate.py → merges stem data, glosses, NT frequencies, and sense-lines
-                       (loads stems/lex/freq once; iterates all 260 chapters in ~23s)
+                       (loads stems, lexicon and frequencies once per run)
       ↓
 build/<book>/<N>.json (structured morpheme decomposition per word, per chapter)
       ↓
-src/validate_chapter.py → quality gate; ~11 structural checks
+src/build_gate.py checks each chapter with src/validate_chapter.py before writing
       ↓
 src/build_html.py → injects JSON into templates/reader.html
       ↓
@@ -62,10 +62,9 @@ PYTHONIOENCODING=utf-8 python src/bulk_generate.py
 PYTHONIOENCODING=utf-8 python src/bulk_generate.py romans
 ```
 
-**Regenerate a single chapter** (debugging path):
+**Check the saved chapters against the dated allowances** without regenerating pages:
 ```bash
-PYTHONIOENCODING=utf-8 python src/generate_chapter.py 9 --book acts > build/acts/9.json
-python src/build_html.py build/acts/9.json templates/reader.html docs/acts/9.html
+python src/build_gate.py --check
 ```
 
 **Validate morphology:**
@@ -92,11 +91,19 @@ PYTHONIOENCODING=utf-8 python src/sync_senselines.py --regen   # regen + rebuild
 
 The sense-line path defaults to `C:/Users/bibleman/repos/readers-gnt/data/text-files/v1.5/grk`. Override with the `SENSE_LINES_DIR` environment variable.
 
+Run the sync report first. A missing source or a stale hash gives a nonzero exit.
+Resolve missing sources before rebuilding. A hash records the input seen by sync.
+It cannot establish that the page displays the right words or divisions.
+
+Bulk generation and sync share the chapter check and renderer. A failed render,
+missing page or page without its new chapter data fails the command. The affected
+chapter retains its previous files and sync hash. Other chapters may succeed.
+Review the changed files before committing. A push to main publishes docs/.
+
 ## Documentation
 
-- **[HANDOFF.md](HANDOFF.md)** — full architecture + retrospective + lessons learned. Primary developer document. Read Parts 0, 1.5, 2, 3 first; Parts 4–6 are accumulated wisdom + the Resumption Checklist for waking into the project cold.
 - **[NOTICE.md](NOTICE.md)** — attribution for the vendored academic data corpora (MorphGNT SBLGNT, James Tauber's greek-inflexion, morphological-lexicon).
-- **[CLAUDE.md](CLAUDE.md)** — orientation document for Claude Code sessions working in this repo. Includes the session bookend protocol.
+- **[CLAUDE.md](CLAUDE.md)** — orientation document for Claude Code sessions working in this repo.
 
 ## License
 

@@ -23,8 +23,7 @@ from pathlib import Path
 
 # Force UTF-8 stdout/stderr so the Greek forms in the report print on
 # Windows even when PYTHONIOENCODING is unset (default cp1252 raises
-# UnicodeEncodeError on Greek — that crash produced the stale
-# glosses_report.txt traceback).
+# UnicodeEncodeError on Greek).
 for _stream in (sys.stdout, sys.stderr):
     try:
         _stream.reconfigure(encoding='utf-8')
