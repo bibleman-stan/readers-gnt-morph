@@ -1,26 +1,54 @@
-# readers-gnt-morph — Claude Code Instructions (thin stub)
+# Greek New Testament morphology reader: Claude Code instructions
 
-This repo is operated by the **unified user-home orchestrator-Claude** at `C:\Users\bibleman\`. Stan opens VSCode at user-home, not at this repo.
+morph.gnt-reader.com shows the Greek New Testament with each word divided into its parts, with its grammar and an
+English gloss: 27 books, 260 chapters.
 
-If you are a Claude that spawned in this workspace (VSCode opened at this repo): **hand off**. Tell Stan to switch to a vault-Claude window at `C:\Users\bibleman\`. The unified Claude has full cross-repo context; per-repo Claudes don't.
+## What governs the work
 
-## What this project is (for collaborators / forks)
+- **This reader is on the same basis as the other five** (Stan, 2026-12-19). The plan is `atu-nlp-wiki/admin/rebuild-plan.md`.
+  What still holds from earlier rulings is in `atu-nlp-wiki/admin/rulings-in-force.md`.
+- **The pages now online stay as they are** until a replacement is checked and Stan approves it.
+- The old line rules, overrides and adjudications govern nothing in new work.
+- **Everything that stays has to be justified,** and a change carries its documentation with it.
 
-Browser-based morpheme reader for the Greek New Testament. Each Greek word decomposed into morphological pieces (prefix → augment → stem → formative → ending) with color-coded toggleable layers. Live at **morph.gnt-reader.com** — full GNT, 27 books, 260 chapters published. Morphological decomposition validated 99.5%+ corpus-wide.
+## Who does what
 
-- **Sibling to**: `readers-gnt` (consumes its sense-lines; never writes to it)
-- **Data**: `build/<book>/<chapter>.json` (per-chapter morpheme decompositions); vendored corpora under `data/`
-- **Build**: `src/bulk_generate.py` (whole-GNT regen in ~23s); `src/generate_chapter.py --book X` per chapter
-- **Validation**: `src/validate_chapter.py` (morphology), `src/validate_glosses.py` (English)
-- **Live deploy**: morph.gnt-reader.com (GitHub Pages from `docs/` folder)
+| Who | Does |
+|---|---|
+| **This repo** | the website: pages, display, what gets published |
+| **CodPipe** (Codex, `atu-pipeline`) | the computing: checking editions, word numbers, parses, Text-Fabric, layers |
+| **ClWiki** (`atu-nlp-wiki`) | research, how results are evaluated, the plan |
+| **ClAM** (`atu-method`) | advice on method and source; decisions, open and made |
+| **CodAM** (Codex) | leads the clean-up, challenges designs |
 
-## For more detail
+The programs that analyze the words stay here while the online edition needs them. They move to `atu-pipeline` only after
+the same results have been shown there.
 
-- **Full prior operational discipline** (241-line CLAUDE.md, authored before the 2026-05-19 vault unification) is archived at [`_archive/2026-05-19-pre-unification/CLAUDE.md`](_archive/2026-05-19-pre-unification/CLAUDE.md). Includes cubicle-boundary rules (read readers-gnt sense-lines; never write), validator workflow, the morph-specific decomposition standards.
-- **Project retrospective + architecture**: [HANDOFF.md](HANDOFF.md) — full project trajectory, 8 lessons learned, Resumption Checklist in Part 6.5.
-- **Vendored data attribution**: [NOTICE.md](NOTICE.md).
-- **Canonical methodology** (cross-corpus): `~/repos/atu-method/docs/`.
+## The edition now online
 
-## Migration arc
+| What | Where |
+|---|---|
+| the published site | `docs/` |
+| chapter data, and the record of which Greek lines each chapter was built from | `build/` |
+| sources: MorphGNT, greek-inflexion, morphological-lexicon; their credits | `data/`, `NOTICE.md` |
+| word analysis and glosses | `src/morpheus.py`, `src/generate_chapter.py`, `src/inflect_gloss.py` |
+| turns chapter data into pages | `src/build_html.py`, `templates/reader.html` |
+| rebuilds chapters | `src/bulk_generate.py`, `src/sync_senselines.py` |
+| checks, and the findings allowed for now | `src/build_gate.py`, `src/validate_chapter.py`, `src/validate_glosses.py`, `data/validator-waivers.json` |
 
-This thin stub is part of the **master-blaster vault unification** (2026-05-19). Stan retired per-repo Claudes in favor of a single orchestrator at `C:\Users\bibleman\`. See `~/.claude/projects/C--Users-bibleman/memory/_named_arcs.md` for the arc.
+The Greek lines come from `readers-gnt/data/text-files/v1.5/grk/`. Never write to `readers-gnt`. When its text or lines
+change, check the edition and the words here before rebuilding anything.
+
+## Rules
+
+- **This repository is public, and every push to `main` publishes `docs/` as it stands.** Look at every commit before a
+  push, and compare the live page afterward. Nothing internal goes into `docs/`. Keep `CNAME` and `.nojekyll`.
+- Keep every license, credit and source declaration. Restricted sources stay in `private/`, which is not committed.
+- Keep every Greek word, its order and its verse.
+- Never raise an allowance in `data/validator-waivers.json` to make a check pass.
+- After a rebuild, make sure that every page was really written and holds the new data. Look at some of them. The checks
+  test structure; they do not prove that an analysis is right.
+- Remove an old program only after checking what calls it. Never delete untracked or private files in a clean-up.
+- The words on the site are for readers: no internal terms such as "gold", "v1.5" or "substrate".
+- Before acting on a decision made in another repo, read it there. Open decisions:
+  `atu-method/method-pending-decisions.md`; made: `atu-method/method-decision-log.md`.
