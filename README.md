@@ -4,7 +4,7 @@ A browser-based reading tool that renders the Greek New Testament with layered, 
 
 The goal: let students **see** morphological structure rather than decode abbreviations.
 
-**Status:** Full Greek New Testament published — all 27 books, 260 chapters. Every chapter has been through automated checks of its word analysis against MorphGNT. These checks catch many errors, but they do not prove that every analysis is right. English glosses validated by a ground-truth test set + anti-pattern scan.
+**Status:** Full Greek New Testament published — all 27 books, 260 chapters. Every chapter has been through automated checks of its word analysis against MorphGNT. These checks catch many errors, but they do not prove that every analysis is right. The English glosses have been through automated checks, which catch many errors but not all.
 
 ## Live at [morph.gnt-reader.com](https://morph.gnt-reader.com)
 
